@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DKR LLP — Good, Better, Best</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161a20;
+    --paper:#efe9dd;
+    --bronze:#a97c3f;
+    --bronze-2:#c99a5e;
+    --slate:#4a4741;
+    --line:rgba(22,26,32,0.14);
+    --paper-line:rgba(239,233,221,0.22);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--bronze); color:var(--paper);}
+  a{color:inherit;}
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:rgba(239,233,221,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-mark{display:flex; align-items:center; gap:12px;}
+  .nav-mark svg{width:24px; height:24px;}
+  .nav-name{font-family:'Fraunces',serif; font-weight:600; font-size:19px; letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:36px; font-size:13px;}
+  .nav-links button{
+    all:unset; cursor:pointer;
+    text-decoration:none; color:var(--slate); font-weight:500;
+    letter-spacing:0.04em; text-transform:uppercase; font-size:11.5px;
+    position:relative; padding-bottom:3px;
+  }
+  .nav-links button::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--bronze); transition:width .3s ease;
+  }
+  .nav-links button:hover::after{width:100%;}
+  .nav-links button:focus-visible{outline:2px solid var(--bronze); outline-offset:3px;}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1100px; margin:0 auto;
+    padding:14vh 6vw 12vh;
+    text-align:left;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--bronze); margin:0 0 22px;
+  }
+  .eyebrow::before{content:'— '; }
+  h1.hero-title{
+    font-size:clamp(48px, 8vw, 108px);
+    line-height:0.96;
+    font-weight:600;
+    margin:0 0 34px;
+    letter-spacing:-0.015em;
+  }
+  h1.hero-title em{ font-style:normal; color:var(--bronze); }
+  .hero-sub{
+    font-size:19px; line-height:1.65; color:var(--slate); max-width:56ch; margin:0 0 38px;
+  }
+  .hero-cta{display:flex; gap:18px; align-items:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 28px; background:var(--ink); color:var(--paper);
+    text-decoration:none; font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    font-weight:500; border:1px solid var(--ink); transition:all .25s ease; cursor:pointer;
+  }
+  .btn:hover{background:transparent; color:var(--ink);}
+  .btn-ghost{
+    all:unset; cursor:pointer;
+    font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--slate); border-bottom:1px solid var(--line); padding-bottom:3px;
+  }
+  .btn-ghost:hover{border-color:var(--bronze); color:var(--ink);}
+
+  /* signature mark: three overlapping rings for three partners, one firm */
+  .mark-row{display:flex; align-items:center; gap:2px; margin-top:56px;}
+  .mark-row svg{width:64px; height:64px;}
+  .mark-caption{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); letter-spacing:0.08em; text-transform:uppercase; margin-left:20px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:11vh 6vw; max-width:1100px; margin:0 auto;}
+  .section-head{
+    border-bottom:1px solid var(--line); padding-bottom:22px; margin-bottom:56px;
+  }
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--bronze);
+    letter-spacing:0.12em; text-transform:uppercase; margin:0 0 10px;
+  }
+  h2.section-title{
+    font-size:clamp(30px,3.6vw,48px); font-weight:600; margin:0; letter-spacing:-0.01em; max-width:20ch;
+  }
+
+  /* ---------- PRACTICE (prose, no stats) ---------- */
+  .practice-lines{display:grid; gap:44px;}
+  .practice-line{
+    display:grid; grid-template-columns:220px 1fr; gap:32px; padding-bottom:40px;
+    border-bottom:1px solid var(--line);
+  }
+  .practice-line:last-child{border-bottom:none; padding-bottom:0;}
+  .practice-name{font-family:'Fraunces',serif; font-size:30px; font-weight:600;}
+  .practice-desc{font-size:16px; color:var(--slate); line-height:1.7; max-width:56ch;}
+  @media (max-width:760px){ .practice-line{grid-template-columns:1fr; gap:10px;} }
+
+  .pull-quote{
+    margin-top:60px; font-family:'Fraunces',serif; font-size:28px; line-height:1.45;
+    font-weight:500; max-width:38ch; border-left:2px solid var(--bronze); padding-left:28px;
+  }
+  .pull-quote span{
+    display:block; margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    color:var(--slate); text-transform:uppercase; letter-spacing:0.06em; font-weight:400;
+  }
+
+  /* ---------- INDUSTRIES ---------- */
+  .industry-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line);}
+  .industry-card{
+    background:var(--paper); padding:48px 40px; min-height:240px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .industry-card .num{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--bronze);}
+  .industry-card h3{font-family:'Fraunces',serif; font-size:28px; font-weight:600; margin:18px 0 14px;}
+  .industry-card p{font-size:14.5px; color:var(--slate); line-height:1.65; margin:0; max-width:40ch;}
+  @media (max-width:760px){ .industry-grid{grid-template-columns:1fr;} }
+
+  /* ---------- APPROACH (qualitative, no dials/numbers) ---------- */
+  .approach-panel{background:var(--ink); color:var(--paper); padding:9vh 6vw; margin:0 -6vw;}
+  .approach-panel .section-tag{color:var(--bronze-2);}
+  .approach-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--paper-line);}
+  .approach-item{background:var(--ink); padding:32px 34px;}
+  .approach-item h4{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.07em; color:var(--bronze-2); margin:0 0 12px;
+  }
+  .approach-item p{font-size:15px; line-height:1.6; margin:0; color:rgba(239,233,221,0.88);}
+  @media (max-width:760px){ .approach-grid{grid-template-columns:1fr;} }
+
+  /* ---------- VALUES ---------- */
+  .values-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:48px;}
+  .value-card{border-top:2px solid var(--ink); padding-top:20px;}
+  .value-card .vi{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--bronze); display:block; margin-bottom:14px;}
+  .value-card h3{font-family:'Fraunces',serif; font-size:24px; font-weight:600; margin:0 0 12px;}
+  .value-card p{font-size:14.5px; color:var(--slate); line-height:1.65; margin:0;}
+  @media (max-width:760px){ .values-grid{grid-template-columns:1fr;} }
+
+  /* ---------- PARTNERS ---------- */
+  .partners-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;}
+  .partner-card{position:relative; padding:34px 28px; border:1px solid var(--line);}
+  .partner-initial{
+    font-family:'Fraunces',serif; font-size:56px; font-weight:600; color:var(--bronze); line-height:1;
+  }
+  .partner-card h3{font-family:'Fraunces',serif; font-size:20px; font-weight:600; margin:20px 0 4px;}
+  .partner-role{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--slate); text-transform:uppercase; letter-spacing:0.06em;}
+  .partner-tenure{margin-top:16px; font-size:13.5px; color:var(--slate); line-height:1.6;}
+  @media (max-width:900px){ .partners-grid{grid-template-columns:1fr;} }
+
+  /* ---------- CLOSER / CONTACT ---------- */
+  .closer{
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:6vw; align-items:end;
+    border-top:1px solid var(--line); padding-top:70px;
+  }
+  .closer h2{font-family:'Fraunces',serif; font-size:clamp(32px,4vw,54px); font-weight:600; line-height:1.05; margin:0 0 28px;}
+  .closer-detail{display:flex; flex-direction:column; gap:14px; font-size:14.5px;}
+  .closer-detail .k{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--bronze); display:block; margin-bottom:4px;}
+  @media (max-width:900px){ .closer{grid-template-columns:1fr; gap:40px;} }
+
+  footer{
+    padding:34px 6vw; display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line); font-size:12px; color:var(--slate);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  @media (max-width:760px){ footer{flex-direction:column; gap:10px;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">
+    <svg viewBox="0 0 100 90" fill="none">
+      <!-- soft shadow -->
+      <path d="M22,68 C14,24 46,12 60,14 C78,16 90,30 84,54" stroke="#9c6f2f" stroke-width="15" stroke-linecap="round" fill="none" opacity="0.25" transform="translate(1.5,2)"/>
+      <!-- tube body -->
+      <path d="M22,68 C14,24 46,12 60,14 C78,16 90,30 84,54" stroke="#dda948" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <!-- inner shading edge -->
+      <path d="M22,68 C14,24 46,12 60,14 C78,16 90,30 84,54" stroke="#b9822a" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.55" transform="translate(-1.6,-1.6)"/>
+      <!-- surface ridges -->
+      <line x1="28" y1="46" x2="37" y2="40" stroke="#a97328" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <line x1="41" y1="19" x2="41" y2="29" stroke="#a97328" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <line x1="70" y1="16" x2="70" y2="26" stroke="#a97328" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <line x1="86" y1="40" x2="79" y2="45" stroke="#a97328" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+      <!-- tube openings (macaroni holes) -->
+      <ellipse cx="22" cy="68" rx="6.4" ry="3.1" fill="#efe9dd" stroke="#8a5f22" stroke-width="1.2" transform="rotate(-8 22 68)"/>
+      <ellipse cx="84" cy="54" rx="6.4" ry="3.1" fill="#efe9dd" stroke="#8a5f22" stroke-width="1.2" transform="rotate(14 84 54)"/>
+    </svg>
+    <span class="nav-name">DKR LLP</span>
+  </div>
+  <div class="nav-links">
+    <button onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})">Practice</button>
+    <button onclick="document.getElementById('industries').scrollIntoView({behavior:'smooth'})">Industries</button>
+    <button onclick="document.getElementById('approach').scrollIntoView({behavior:'smooth'})">Approach</button>
+    <button onclick="document.getElementById('partners').scrollIntoView({behavior:'smooth'})">Partners</button>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="eyebrow">Assurance · Tax · Consulting</p>
+  <h1 class="hero-title">Good.<br>Better.<br><em>Best.</em></h1>
+  <p class="hero-sub">DKR LLP is a three-partner practice, and the team of associates and staff they've built around them, working for founders and finance teams who have outgrown routine work — and the firms that only offer it.</p>
+  <div class="hero-cta">
+    <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a conversation</button>
+    <button class="btn-ghost" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})">What we do ↓</button>
+  </div>
+  <div class="mark-row">
+    <svg viewBox="0 0 64 64"><circle cx="24" cy="32" r="18" fill="none" stroke="#161a20" stroke-width="1.5" opacity="0.5"/><circle cx="40" cy="32" r="18" fill="none" stroke="#a97c3f" stroke-width="1.5"/></svg>
+    <span class="mark-caption">Three partners. One team, all in the same file room.</span>
+  </div>
+</div>
+
+<section id="practice">
+  <div class="section-head">
+    <p class="section-tag">What we do</p>
+    <h2 class="section-title">Three disciplines, held close together</h2>
+  </div>
+
+  <div class="practice-lines">
+    <div class="practice-line">
+      <span class="practice-name">Consulting</span>
+      <p class="practice-desc">Carve-outs, operating model redesign, and the kind of ambiguous problem that doesn't come with a template. A partner scopes it, but a bench of consultants and analysts does the digging that makes the answer solid.</p>
+    </div>
+    <div class="practice-line">
+      <span class="practice-name">Assurance</span>
+      <p class="practice-desc">Audit and attestation work anchored in industries our staff already understand deeply, so engagement teams ask better questions from day one instead of relearning the business.</p>
+    </div>
+    <div class="practice-line">
+      <span class="practice-name">Tax</span>
+      <p class="practice-desc">Structuring and compliance handled precisely by a dedicated tax team, in service of the consulting and assurance relationship — never treated as a separate business line chasing its own targets.</p>
+    </div>
+  </div>
+
+  <p class="pull-quote">"Routine work is a starting point. We're built for the engagement no other firm wanted to scope."<span>— on how we choose what to take on</span></p>
+</section>
+
+<section id="industries">
+  <div class="section-head">
+    <p class="section-tag">Who we serve</p>
+    <h2 class="section-title">Two industries, held deliberately narrow</h2>
+  </div>
+
+  <div class="industry-grid">
+    <div class="industry-card">
+      <span class="num">01</span>
+      <div>
+        <h3>Industrials</h3>
+        <p>Manufacturers, distributors, and industrial services businesses with inventory, capex, and margin questions that generic checklists miss.</p>
+      </div>
+    </div>
+    <div class="industry-card">
+      <span class="num">02</span>
+      <div>
+        <h3>Technology, Media &amp; Telecommunications</h3>
+        <p>Revenue recognition, IP structuring, and growth-stage governance for companies whose business model changes faster than the standard playbook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="approach-panel" id="approach">
+  <div class="section-head" style="border-color:var(--paper-line); max-width:1100px; margin:0 auto 56px;">
+    <p class="section-tag">How we work</p>
+    <h2 class="section-title">A few things we won't compromise on</h2>
+  </div>
+
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="approach-grid">
+      <div class="approach-item">
+        <h4>Tools</h4>
+        <p>Modern infrastructure, not shiny for its own sake — we invest where it actually makes the work faster or the advice better.</p>
+      </div>
+      <div class="approach-item">
+        <h4>People</h4>
+        <p>Every associate and staff accountant is hired and trained to stand out in the market, not just to pass the next credentialing exam. Compensation follows — above market, not at it.</p>
+      </div>
+      <div class="approach-item">
+        <h4>Staffing</h4>
+        <p>The same engagement team — partner included — stays on a client relationship for years, not a single busy season. Continuity is the product as much as the advice is.</p>
+      </div>
+      <div class="approach-item">
+        <h4>Growth</h4>
+        <p>We'd rather go deeper with the clients we have than chase the next pitch. Growth comes from referral, not a business-development machine.</p>
+      </div>
+      <div class="approach-item">
+        <h4>Judgment</h4>
+        <p>Measured and defensible over aggressive. If a position can't be explained plainly to a client, we don't take it.</p>
+      </div>
+      <div class="approach-item">
+        <h4>Reach</h4>
+        <p>Rooted locally, capable globally — most relationships start close to home and follow the client wherever the business goes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="section-head">
+    <p class="section-tag">Firm values</p>
+    <h2 class="section-title">Loyalty, employee investment, collaboration</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="vi">I.</span>
+      <h3>Loyalty</h3>
+      <p>To clients through downturns and to every person on staff through slow quarters. We keep relationships, not just accounts, and that shows up in how long our people and our clients both stay.</p>
+    </div>
+    <div class="value-card">
+      <span class="vi">II.</span>
+      <h3>Employee Investment</h3>
+      <p>Development budgets and stretch assignments for associates and staff are treated as infrastructure, not perks — the same line item as our software licenses.</p>
+    </div>
+    <div class="value-card">
+      <span class="vi">III.</span>
+      <h3>Collaboration</h3>
+      <p>Three partners and the staff behind them work out of one file room. Tax, assurance, and consulting sit close enough that a client's problem gets the whole firm, not one department.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="section-head">
+    <p class="section-tag">Leadership</p>
+    <h2 class="section-title">Three partners, and the staff who make the name mean something</h2>
+  </div>
+  <div class="partners-grid">
+    <div class="partner-card">
+      <span class="partner-initial">Ella</span>
+      <h3>Partner</h3>
+      <span class="partner-role">Audit &amp; Industrials</span>
+      <p class="partner-tenure">Co - Leads the audit practice and the firm's Industrials relationships; the one who reads the footnotes first.</p>
+    </div>
+    <div class="partner-card">
+      <span class="partner-initial">Micah</span>
+      <h3>Partner</h3>
+      <span class="partner-role">Audit &amp; Industrials</span>
+      <p class="partner-tenure">Co - Leads the audit practice and has experience in technology and industrials; scopes the engagements no one else would take.</p>
+    </div>
+    <div class="partner-card">
+      <span class="partner-initial">Mikey</span>
+      <h3>Partner</h3>
+      <span class="partner-role">Consulting &amp; Technology</span>
+      <p class="partner-tenure">Owns the technolgical operations and manages consulting groups.</p>
+    </div>
+  </div>
+  <p style="margin-top:44px; font-size:14.5px; color:var(--slate); line-height:1.7; max-width:60ch;">Behind each partner sits a bench of managers, associates, and staff accountants who carry the fieldwork day to day — the three names on the door are who you call, not the only ones doing the work.</p>
+</section>
+
+<section id="contact">
+  <div class="closer">
+    <div>
+      <h2>Routine work finds<br>plenty of firms.<br>Bring us the rest.</h2>
+      <a href="mailto:E119722@mcgladrey.rsm.net" class="btn">Click to Email</a>
+    </div>
+    <div class="closer-detail">
+      <div><span class="k">Firm</span>DKR LLP — Assurance, Tax &amp; Consulting</div>
+      <div><span class="k">Focus</span>Industrials · Technology, Media &amp; Telecommunications</div>
+      <div><span class="k">Reach</span>Local relationships, cross-border capability</div>
+      <div><span class="k">Size</span>Three partners, a growing staff, by design</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 DKR LLP — Firm Profile</span>
+  <span>Good, Better, Best.</span>
+</footer>
+
+</body>
+</html>
